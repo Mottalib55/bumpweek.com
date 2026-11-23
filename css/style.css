@@ -1530,3 +1530,8 @@ main:has(.premier-ecran) > section.section:first-child { padding-top: 8px; }
 .premier-ecran .quiz-progress { margin-bottom: 12px; }
 .premier-ecran .quiz-question { padding: 14px 24px 20px; }
 .premier-ecran .quiz-question p { margin-bottom: 12px; }
+
+/* FAQ des pages (section placée hors du .container) : même largeur et mêmes marges que le contenu */
+.faq-section { max-width: 920px; margin: 0 auto; padding: 32px 20px 40px; }
+.faq-list dt { font-weight: 600; margin-top: 20px; }
+.faq-list dd { margin: 6px 0 0; }
