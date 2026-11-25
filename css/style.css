@@ -1535,3 +1535,35 @@ main:has(.premier-ecran) > section.section:first-child { padding-top: 8px; }
 .faq-section { max-width: 920px; margin: 0 auto; padding: 32px 20px 40px; }
 .faq-list dt { font-weight: 600; margin-top: 20px; }
 .faq-list dd { margin: 6px 0 0; }
+
+/* === Charte du pays (refonte d'identité validée par l'éditeur, appliquée le 2026-11-25) ===
+   En-tête plein, bandeau héros, simulateur en carte, sections alternées, chiffres-résultats, boutons et pied
+   aux couleurs du pays ; l'échelle --color-accent-* du @theme porte la couleur forte. */
+:root { --color-primary: #0A3161; --color-secondary: #B31942; --color-highlight: #B31942; --color-text: #1A1A2E; --color-bg-alt: #F7E8EC; --color-border: #E9C9D2; }
+/* bumpweek.com : css/style.css (variables réelles), rien d'appliqué */
+html,body { overflow-x:clip; }
+.site-header, .navbar { background:#B31942 !important; border-bottom:4px solid #0A3161 !important; }
+.navbar a, .navbar .logo, .navbar .logo *, .navbar .logo-subtitle, .navbar .nav-menu a, .hamburger { color:#fff !important; }
+.hamburger span { background:#fff !important; }
+@media (max-width: 900px) { .navbar .nav-menu { background:#fff !important; } .navbar .nav-menu a { color:#0F172A !important; } }
+section.hero { background:#B31942 !important; background-image:none !important; border:0 !important; }
+section.hero h1, section.hero p, section.hero time, section.hero a:not(.btn-primary), section.hero span { color:#fff !important; }
+section.hero a:not(.btn-primary) { text-decoration:underline; }
+.btn-primary, a.btn, button.btn { background:#0A3161 !important; color:#fff !important; border-color:#0A3161 !important; border-radius:10px; }
+.btn-primary:hover, a.btn:hover { background:#061A36 !important; }
+main section.section:nth-of-type(odd) { background:#F7E8EC !important; box-shadow:0 0 0 100vmax #F7E8EC; clip-path:inset(0 -100vmax); }
+main h2 { color:#0A3161 !important; border-left:8px solid #B31942; padding-left:.6rem; }
+main .country-card, main .tool-card { border-top:6px solid #B31942 !important; background:#fff !important; }
+main table thead th { color:#0A3161 !important; background:#EEF1F4 !important; border-bottom:0 !important; box-shadow:inset 0 -3px 0 #B31942; }
+section.credibility { background:#EEF1F4 !important; }
+section.credibility, section.credibility * { color:#1E293B !important; }
+main p a, main li a { color:#0A3161 !important; text-decoration:underline; text-decoration-color:#B31942; text-decoration-thickness:2px; }
+footer, .site-footer { background:#061A36 !important; border-top:6px solid #B31942 !important; }
+footer *, .site-footer * { color:#E5E7EB !important; }
+footer a { color:#fff !important; text-decoration:underline; text-decoration-color:#B31942; }
+
+.navbar .logo > svg { background:#fff; border-radius:8px; padding:0 8px; box-sizing:content-box; }
+.navbar .logo svg text { color:#2C3E6B !important; }
+main:has(> section.hero:first-child) { padding-top:0; }
+.site-header .navbar { border-bottom:0 !important; }
+/* === fin de la charte du pays === */
