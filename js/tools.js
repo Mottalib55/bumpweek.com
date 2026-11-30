@@ -187,8 +187,8 @@ const TOTAL_ITEMS = 42;
       progressDiv.innerHTML = '<div class="container-wide" style="display:flex;align-items:center;gap:16px">' +
         '<span class="progress-text">' + checkedItems.size + ' of ' + TOTAL_ITEMS + ' (' + pct + '%)</span>' +
         '<div class="progress-bar"><div class="progress-bar-fill" style="width:' + pct + '%"></div></div>' +
-        '<span class="progress-text">Remaining: ~$' + totalCostRemaining.toLocaleString() + '</span></div>';
-      progressDiv.setAttribute('data-barre', '~$' + totalCostRemaining.toLocaleString());
+        '<span class="progress-text">Remaining: ~$' + totalCostRemaining.toLocaleString('en-US') + '</span></div>';
+      progressDiv.setAttribute('data-barre', '~$' + totalCostRemaining.toLocaleString('en-US'));
     }
 
     // Event delegation
@@ -285,8 +285,8 @@ const TOTAL_ITEMS = 42;
       stateDetail.innerHTML =
         '<h3>' + stateName + '</h3>' +
         '<table><tbody>' +
-        '<tr><td><strong>Infant center-based care</strong></td><td>$' + data.center.toLocaleString() + '/year</td></tr>' +
-        '<tr><td><strong>Home-based care</strong></td><td>$' + data.home.toLocaleString() + '/year</td></tr>' +
+        '<tr><td><strong>Infant center-based care</strong></td><td>$' + data.center.toLocaleString('en-US') + '/year</td></tr>' +
+        '<tr><td><strong>Home-based care</strong></td><td>$' + data.home.toLocaleString('en-US') + '/year</td></tr>' +
         '<tr><td><strong>% of median household income</strong></td><td>' + pct + '%</td></tr>' +
         '</tbody></table>';
     }

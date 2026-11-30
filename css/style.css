@@ -1567,3 +1567,33 @@ footer a { color:#fff !important; text-decoration:underline; text-decoration-col
 main:has(> section.hero:first-child) { padding-top:0; }
 .site-header .navbar { border-bottom:0 !important; }
 /* === fin de la charte du pays === */
+
+/* === Bandeau unique et grille commune (2026-11-30, recette du 2026-11-28) ===
+   Pages intérieures : fil d'Ariane et h1 dans un seul conteneur peint, comme le héros de l'accueil
+   (avant : titre sur fond blanc, fil d'Ariane gris clair illisible). Contenu calé sur le bord du logo :
+   .container passait à 920 px sous un en-tête de 1 080 px (bord gauche décalé de 80 px). */
+.container { max-width:1080px; }
+.hero p { max-width:none; }
+main:has(> .bandeau:first-child) { padding-top:0; }
+main > .bandeau + * { margin-top:16px; }
+main > .bandeau + section.section { margin-top:0; }
+.bandeau { background:#B31942; padding:8px 0 18px; }
+.bandeau h1 { color:#fff !important; margin:0; }
+.bandeau .breadcrumb { max-width:none; margin:0 0 4px; padding:0; color:#fff; font-size:13px; }
+.bandeau .breadcrumb ol, .bandeau .breadcrumb li, .bandeau .breadcrumb span, .bandeau .breadcrumb [aria-current="page"], .bandeau .breadcrumb li:not(:last-child)::after { color:#fff !important; }
+.bandeau .breadcrumb a { color:#fff !important; text-decoration:underline; text-underline-offset:3px; }
+/* Indice des tableaux qui débordent sur mobile : attribut posé par js/main.js, texte écrit en CSS. */
+[data-indice-defilement]::before { content: attr(data-indice-defilement); display: block; position: sticky; left: 0; width: max-content; margin-bottom: .15rem; font-size: .8rem; line-height: 1.25; color: #475569; }
+/* Blocs ajoutés en fin de page directement dans <main>, hors conteneur (« sections ajoutées ») : ils
+   couraient d'un bord à l'autre de l'écran. Même colonne que .container, sans toucher à leurs marges internes. */
+main > :is(h2, h3, h4, p, ul, ol, div.comparison-table, table, details, blockquote), main > article:not(.container, .container-wide) > :is(h2, h3, h4, p, ul, ol, div.comparison-table, table, details, blockquote) { box-sizing:border-box; width:calc(100% - 40px); max-width:1040px; margin-left:auto; margin-right:auto; }
+/* Simulateur à un seul champ (curseur d'âge du lait) : en deux colonnes, le curseur laissait 456 px de vide
+   à côté du tableau des marques. Curseur au-dessus, résultat sur toute la largeur. */
+@media (min-width: 1024px) { .premier-ecran:has(> .premier-ecran-champs > :only-child) { grid-template-columns: minmax(0, 1fr); } .premier-ecran:has(> .premier-ecran-champs > :only-child) [data-resultat] { position: static; } }
+/* Listes déroulantes : flèche native collée au bord (check-layout) ; flèche dessinée, marge droite de 36 px. */
+select.calc-input, select.calc-select { -webkit-appearance:none; appearance:none; padding-right:36px; background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230A3161' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center; }
+/* Quiz « Can You Afford a Baby? » : avec le bandeau, la première réponse tombait sous le premier écran (474 px). */
+.premier-ecran .quiz-progress { margin-bottom:10px; }
+.premier-ecran .quiz-question { padding:12px 20px; }
+/* Résultat collant seulement si l'écran est assez haut : le détail du calculateur fait 865 px une fois rempli. */
+@media (min-width: 1024px) and (max-height: 999px) { .premier-ecran #calc-results { position: static; } }

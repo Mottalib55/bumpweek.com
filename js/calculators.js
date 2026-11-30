@@ -459,7 +459,7 @@ const READINESS_QUESTIONS = [
       var maxVal = categories[0] ? categories[0].value : 1;
 
       var html = '<div class="calc-result"><div class="label">Estimated first-year cost</div>';
-      html += '<div class="total">' + sym + total.toLocaleString() + '</div></div>';
+      html += '<div class="total">' + sym + total.toLocaleString('en-US') + '</div></div>';
 
       html += '<div class="cost-bars">';
       categories.forEach(function(c) {
@@ -471,7 +471,7 @@ const READINESS_QUESTIONS = [
           var pct = maxVal > 0 ? Math.round((c.value / maxVal) * 100) : 0;
           html += '<div class="cost-bar-item"><span class="cost-bar-label">' + c.label + '</span>';
           html += '<div class="cost-bar-track"><div class="cost-bar-fill" style="width:' + pct + '%;background:' + c.color + '"></div></div>';
-          html += '<span class="cost-bar-value">' + sym + c.value.toLocaleString() + '</span></div>';
+          html += '<span class="cost-bar-value">' + sym + c.value.toLocaleString('en-US') + '</span></div>';
         }
       });
       html += '</div>';
@@ -480,7 +480,7 @@ const READINESS_QUESTIONS = [
       if (st.childcare === 'daycare' || st.childcare === 'nanny' || st.childcare === 'nursery') {
         var savings = categories.find(function(c) { return c.label === 'Childcare'; });
         if (savings && savings.value > 0) {
-          html += '<div class="savings-box"><p>If you switched from ' + st.childcare + ' to a stay-at-home parent, you\'d save approximately <span class="savings-amount">' + sym + savings.value.toLocaleString() + '</span> per year.</p></div>';
+          html += '<div class="savings-box"><p>If you switched from ' + st.childcare + ' to a stay-at-home parent, you\'d save approximately <span class="savings-amount">' + sym + savings.value.toLocaleString('en-US') + '</span> per year.</p></div>';
         }
       }
 
@@ -496,7 +496,7 @@ const READINESS_QUESTIONS = [
       html += '</div>';
 
       resultsDiv.innerHTML = html;
-      resultsDiv.setAttribute('data-barre', sym + total.toLocaleString());
+      resultsDiv.setAttribute('data-barre', sym + total.toLocaleString('en-US'));
       resultsDiv.style.display = 'block';
     }
 
@@ -520,6 +520,17 @@ const READINESS_QUESTIONS = [
           regionSelect.dispatchEvent(new Event('change'));
         }
       }, 100);
+    } else {
+      // Without parameters the result read "–" until the first click: start from the US, first choice of each group.
+      var usBtn = document.querySelector('[data-country="us"]');
+      if (usBtn) {
+        usBtn.click();
+        var seen = {};
+        calcForm.querySelectorAll('.country-options[data-for="us"] [data-group]').forEach(function(b) {
+          var g = b.getAttribute('data-group');
+          if (!seen[g]) { seen[g] = 1; b.click(); }
+        });
+      }
     }
   }
 
@@ -586,7 +597,7 @@ const READINESS_QUESTIONS = [
         resultsDiv.removeAttribute('data-barre');
         return;
       }
-      resultsDiv.setAttribute('data-barre', '$' + totalBaby.toLocaleString());
+      resultsDiv.setAttribute('data-barre', '$' + totalBaby.toLocaleString('en-US'));
 
       var rentPct = income > 0 ? Math.round((rent / income) * 100) : 0;
       var fixedPct = income > 0 ? Math.round((fixed / income) * 100) : 0;
@@ -603,7 +614,7 @@ const READINESS_QUESTIONS = [
         lightMsg = 'Tight but manageable — check our <a href="/save-money-first-year-baby/">savings tips</a>.';
       }
 
-      var html = '<div class="card"><h3>Available for baby: $' + available.toLocaleString() + '/month</h3></div>';
+      var html = '<div class="card"><h3>Available for baby: $' + available.toLocaleString('en-US') + '/month</h3></div>';
 
       // Donut chart SVG
       html += '<div class="donut-container"><svg width="200" height="200" viewBox="0 0 200 200">';
@@ -622,7 +633,7 @@ const READINESS_QUESTIONS = [
           offset += seg.pct;
         }
       });
-      html += '<text x="100" y="95" text-anchor="middle" font-family="Inter" font-weight="700" font-size="22" fill="#2C3E50">$' + totalBaby.toLocaleString() + '</text>';
+      html += '<text x="100" y="95" text-anchor="middle" font-family="Inter" font-weight="700" font-size="22" fill="#2C3E50">$' + totalBaby.toLocaleString('en-US') + '</text>';
       html += '<text x="100" y="115" text-anchor="middle" font-family="Inter" font-size="12" fill="#6B7280">baby/month</text>';
       html += '</svg></div>';
 
@@ -648,7 +659,7 @@ const READINESS_QUESTIONS = [
         var w = Math.round((item.value / maxBaby) * 100);
         html += '<div class="cost-bar-item"><span class="cost-bar-label">' + item.label + '</span>';
         html += '<div class="cost-bar-track"><div class="cost-bar-fill" style="width:' + w + '%;background:#FF6B6B"></div></div>';
-        html += '<span class="cost-bar-value">$' + item.value.toLocaleString() + '</span></div>';
+        html += '<span class="cost-bar-value">$' + item.value.toLocaleString('en-US') + '</span></div>';
       });
       html += '</div>';
 
@@ -695,10 +706,10 @@ const READINESS_QUESTIONS = [
 
       var resultDiv = document.getElementById('tax-results');
       if (resultDiv) {
-        resultDiv.innerHTML = '<div class="calc-result" style="padding:20px"><div class="label">Estimated annual tax savings</div><div class="total">$' + total.toLocaleString() + '</div></div>' +
-          '<div style="margin-top:12px;font-size:14px"><p>Child Tax Credit: <strong>$' + ctc.toLocaleString() + '</strong></p>' +
-          '<p>Dependent Care FSA savings: <strong>$' + fsaTaxSaved.toLocaleString() + '</strong></p>' +
-          (hohSavings > 0 ? '<p>Head of Household filing benefit: <strong>$' + hohSavings.toLocaleString() + '</strong></p>' : '') +
+        resultDiv.innerHTML = '<div class="calc-result" style="padding:20px"><div class="label">Estimated annual tax savings</div><div class="total">$' + total.toLocaleString('en-US') + '</div></div>' +
+          '<div style="margin-top:12px;font-size:14px"><p>Child Tax Credit: <strong>$' + ctc.toLocaleString('en-US') + '</strong></p>' +
+          '<p>Dependent Care FSA savings: <strong>$' + fsaTaxSaved.toLocaleString('en-US') + '</strong></p>' +
+          (hohSavings > 0 ? '<p>Head of Household filing benefit: <strong>$' + hohSavings.toLocaleString('en-US') + '</strong></p>' : '') +
           '</div>';
       }
     }
@@ -723,7 +734,7 @@ const READINESS_QUESTIONS = [
       var resultDiv = document.getElementById('work-results');
       if (resultDiv) {
         var color = netGain < 500 ? '#F39C12' : '#2C3E6B';
-        resultDiv.innerHTML = '<div class="calc-result" style="background:' + (netGain < 0 ? '#E74C3C' : color) + ';padding:20px"><div class="label">Your net gain from working</div><div class="total">$' + netGain.toLocaleString() + '/month</div></div>';
+        resultDiv.innerHTML = '<div class="calc-result" style="background:' + (netGain < 0 ? '#E74C3C' : color) + ';padding:20px"><div class="label">Your net gain from working</div><div class="total">$' + netGain.toLocaleString('en-US') + '/month</div></div>';
         if (netGain < 500 && netGain > 0) {
           resultDiv.innerHTML += '<p style="color:#92400E;font-size:14px;margin-top:8px">This is a tight margin. Read the long-term career math below before making a decision.</p>';
         }
@@ -749,8 +760,8 @@ const READINESS_QUESTIONS = [
 
       var resultDiv = document.getElementById('ivf-results');
       if (resultDiv) {
-        resultDiv.innerHTML = '<div class="calc-result" style="padding:20px"><div class="label">Total IVF budget estimate</div><div class="total">$' + total.toLocaleString() + '</div></div>' +
-          '<p style="font-size:14px;color:#6B7280">Based on ' + cycles + ' cycle(s) at $' + costPerCycle.toLocaleString() + ' each, plus $' + meds.toLocaleString() + '/cycle for medications and $' + extras.toLocaleString() + ' for testing/storage.</p>';
+        resultDiv.innerHTML = '<div class="calc-result" style="padding:20px"><div class="label">Total IVF budget estimate</div><div class="total">$' + total.toLocaleString('en-US') + '</div></div>' +
+          '<p style="font-size:14px;color:#6B7280">Based on ' + cycles + ' cycle(s) at $' + costPerCycle.toLocaleString('en-US') + ' each, plus $' + meds.toLocaleString('en-US') + '/cycle for medications and $' + extras.toLocaleString('en-US') + ' for testing/storage.</p>';
       }
     }
   }
@@ -776,14 +787,14 @@ const READINESS_QUESTIONS = [
       FORMULA_BRANDS.forEach(function(brand) {
         var monthly = Math.round(consumption.oz_per_day * 30 / PREPARED_OZ_PER_POWDER_OZ * brand.per_oz);
         var annual = monthly * 12;
-        html += '<tr><td>' + brand.name + '</td><td>' + brand.type + '</td><td>$' + monthly.toLocaleString() + '</td><td>$' + annual.toLocaleString() + '</td></tr>';
+        html += '<tr><td>' + brand.name + '</td><td>' + brand.type + '</td><td>$' + monthly.toLocaleString('en-US') + '</td><td>$' + annual.toLocaleString('en-US') + '</td></tr>';
       });
       html += '</tbody></table>';
 
       resultsDiv.innerHTML = html;
       // Chiffre clé de la barre collante (téléphone) : fourchette mensuelle, marque la moins chère à la plus chère.
       var costs = FORMULA_BRANDS.map(function(brand) { return Math.round(consumption.oz_per_day * 30 / PREPARED_OZ_PER_POWDER_OZ * brand.per_oz); });
-      resultsDiv.setAttribute('data-barre', '$' + Math.min.apply(null, costs).toLocaleString() + '\u2013$' + Math.max.apply(null, costs).toLocaleString());
+      resultsDiv.setAttribute('data-barre', '$' + Math.min.apply(null, costs).toLocaleString('en-US') + '\u2013$' + Math.max.apply(null, costs).toLocaleString('en-US'));
     }
   }
 

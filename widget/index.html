@@ -92,16 +92,20 @@
     </nav>
   </header>
 
-  <nav aria-label="Breadcrumb" class="breadcrumb">
+
+  <main>
+    <div class="bandeau" data-bandeau>
+      <div class="container-wide">
+        <nav aria-label="Breadcrumb" class="breadcrumb">
     <ol>
       <li><a href="/">Home</a></li>
       <li><a href="/widget/">Widget</a></li>
     </ol>
   </nav>
-
-  <main>
+        <h1>Baby cost widget</h1>
+      </div>
+    </div>
     <article class="container">
-      <h1>Baby cost widget</h1>
       <p class="page-byline" data-author="Radif Partners">Published by Radif Partners · Updated <time datetime="2026-09-26">26 September 2026</time></p>
 
       <p>The baby cost calculator can be embedded on any website, blog or intranet page with a single line of HTML. It is free, it carries no advertising, it sets no cookie on your visitors, and it resizes to the width of whatever column you put it in. Parenting sites, midwifery practices, employers publishing a parental leave handbook and financial advisers all use it for the same reason: it answers the first question an expecting parent asks, without sending anyone away from the page they are on.</p>
@@ -120,7 +124,7 @@
 
       <ul>
         <li><strong>Height.</strong> 720&nbsp;pixels fits the calculator without an inner scrollbar on desktop. On narrow mobile layouts, 900 is safer.</li>
-        <li><strong>Width.</strong> Leave it at 100&nbsp;% and cap it with <code>max-width</code>; the layout is responsive down to 320&nbsp;pixels.</li>
+        <li><strong>Width.</strong> Leave it at 100% and cap it with <code>max-width</code>; the layout is responsive down to 320&nbsp;pixels.</li>
         <li><strong>Lazy loading.</strong> Keep <code>loading="lazy"</code> so the widget costs your page nothing until it scrolls into view.</li>
       </ul>
 

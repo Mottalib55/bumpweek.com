@@ -147,4 +147,16 @@
     refresh();
   });
 
+  // --- Tables wider than the screen: "swipe" hint (attribute + CSS, style.css) ---
+  // Recalculated on resize; removed when the table fits.
+  function tableHints() {
+    document.querySelectorAll('main table').forEach(function(t) {
+      var b = t.closest('.comparison-table') || t;
+      if (b.scrollWidth - b.clientWidth > 4) b.setAttribute('data-indice-defilement', '\u2192 swipe to see more');
+      else b.removeAttribute('data-indice-defilement');
+    });
+  }
+  window.addEventListener('load', tableHints);
+  window.addEventListener('resize', tableHints);
+
 })();

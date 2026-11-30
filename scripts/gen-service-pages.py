@@ -18,7 +18,7 @@ MAJ_ISO = "2026-09-26"
 
 _modele = open(os.path.join(RACINE, "about", "index.html"), encoding="utf-8").read()
 HEAD = _modele[: _modele.index('  <script type="application/ld+json">')]
-ENTETE = _modele[_modele.index("<body>") : _modele.index('  <nav aria-label="Breadcrumb"')]
+ENTETE = _modele[_modele.index("<body") : _modele.index('  <main>')]
 PIED = _modele[_modele.index('  <footer class="site-footer">') :]
 
 
@@ -73,16 +73,19 @@ def page(slug, titre, description, fil, corps, h1=None, robots=""):
     fil_html = "\n".join(f"      <li><a href=\"{h}\">{l}</a></li>" for h, l in fil)
     return f"""{head}{ldjson}</head>
 
-{ENTETE}  <nav aria-label="Breadcrumb" class="breadcrumb">
+{ENTETE}  <main>
+    <div class="bandeau" data-bandeau>
+      <div class="container-wide">
+        <nav aria-label="Breadcrumb" class="breadcrumb">
     <ol>
       <li><a href="/">Home</a></li>
 {fil_html}
     </ol>
   </nav>
-
-  <main>
+        <h1>{h1 or titre}</h1>
+      </div>
+    </div>
     <article class="container">
-      <h1>{h1 or titre}</h1>
       <p class="page-byline" data-author="Radif Partners">Published by Radif Partners · Updated <time datetime="{MAJ_ISO}">{MAJ}</time></p>
 
 {corps}
