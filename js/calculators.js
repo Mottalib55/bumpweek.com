@@ -218,18 +218,18 @@ const TAX_DATA = {
     single: { bounds: [12400, 50400, 105700, 201775, 256225, 640600], rates: [0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37] }
   },
   state_credits: [
-    { state: "California", name: "Young Child Tax Credit", amount: 1117 },
+    { state: "California", name: "Young Child Tax Credit", amount: 1189 } /* per return, tax year 2025, FTB */,
     { state: "Colorado", name: "Child Tax Credit", amount: 1200 },
     { state: "Connecticut", name: "Child Tax Rebate", amount: 250 },
     { state: "Idaho", name: "Child Tax Credit", amount: 205 },
     { state: "Maine", name: "Dependent Exemption Credit", amount: 300 },
     { state: "Maryland", name: "Child Tax Credit", amount: 500 },
-    { state: "Massachusetts", name: "Child & Dependent Credit", amount: 240 },
+    { state: "Massachusetts", name: "Child and Family Tax Credit", amount: 440 } /* tax year 2024 onward, mass.gov */,
     { state: "Minnesota", name: "Child Tax Credit", amount: 1750 },
     { state: "New Jersey", name: "Child Tax Credit", amount: 1000 },
     { state: "New Mexico", name: "Child Income Tax Credit", amount: 600 },
     { state: "New York", name: "Empire State Child Credit", amount: 330 },
-    { state: "Oregon", name: "Oregon Kids Credit", amount: 1000 },
+    { state: "Oregon", name: "Oregon Kids Credit", amount: 1050 } /* tax year 2025, oregon.gov DOR */,
     { state: "Vermont", name: "Child Tax Credit", amount: 1000 }
   ]
 };
